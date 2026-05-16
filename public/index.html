@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow Pro — Advanced Task Management</title>
+  <meta name="description" content="TaskFlow Pro: A powerful, real-time task management platform with Kanban boards, analytics, and team collaboration." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/auth.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+
+  <!-- ░░ AUTH PAGES ░░ -->
+  <div id="auth-page" class="page auth-page hidden">
+    <div class="auth-bg">
+      <div class="auth-orb auth-orb--1"></div>
+      <div class="auth-orb auth-orb--2"></div>
+      <div class="auth-orb auth-orb--3"></div>
+    </div>
+    <div class="auth-container">
+      <div class="auth-brand">
+        <div class="brand-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="8" fill="url(#bg)"/><path d="M7 14l5 5 9-9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="bg" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg>
+        </div>
+        <span class="brand-name">TaskFlow <span class="brand-pro">Pro</span></span>
+      </div>
+
+      <!-- Login -->
+      <div id="login-form-wrap" class="auth-card">
+        <h1 class="auth-title">Welcome back</h1>
+        <p class="auth-subtitle">Sign in to your workspace</p>
+        <form id="login-form" class="auth-form" novalidate>
+          <div class="field-group">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+          <div class="field-group">
+            <label for="login-password">Password</label>
+            <div class="input-wrap">
+              <input id="login-password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+              <button type="button" class="toggle-pw" data-target="login-password" aria-label="Toggle password">
+                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <button id="login-btn" type="submit" class="btn btn-primary btn-full">
+            <span class="btn-text">Sign In</span>
+            <span class="btn-spinner hidden"></span>
+          </button>
+          <p id="login-error" class="form-error hidden"></p>
+        </form>
+        <p class="auth-switch">Don't have an account? <a id="go-register" href="#">Create one</a></p>
+      </div>
+
+      <!-- Register -->
+      <div id="register-form-wrap" class="auth-card hidden">
+        <h1 class="auth-title">Create account</h1>
+        <p class="auth-subtitle">Start managing tasks like a pro</p>
+        <form id="register-form" class="auth-form" novalidate>
+          <div class="field-group">
+            <label for="reg-username">Full Name</label>
+            <input id="reg-username" type="text" placeholder="Jane Doe" required />
+          </div>
+          <div class="field-group">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field-group">
+            <label for="reg-password">Password</label>
+            <div class="input-wrap">
+              <input id="reg-password" type="password" placeholder="Min 6 characters" required />
+              <button type="button" class="toggle-pw" data-target="reg-password" aria-label="Toggle password">
+                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <button id="register-btn" type="submit" class="btn btn-primary btn-full">
+            <span class="btn-text">Create Account</span>
+            <span class="btn-spinner hidden"></span>
+          </button>
+          <p id="register-error" class="form-error hidden"></p>
+        </form>
+        <p class="auth-switch">Already have an account? <a id="go-login" href="#">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░ APP SHELL ░░ -->
+  <div id="app-page" class="page app-shell hidden">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="8" fill="url(#bg2)"/><path d="M7 14l5 5 9-9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="bg2" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg>
+        </div>
+        <span class="brand-name">TaskFlow <span class="brand-pro">Pro</span></span>
+        <button id="sidebar-close" class="sidebar-close" aria-label="Close sidebar">&#x2715;</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard" id="nav-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-view="tasks" id="nav-tasks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          My Tasks
+          <span id="nav-task-count" class="nav-badge hidden">0</span>
+        </button>
+        <button class="nav-item" data-view="kanban" id="nav-kanban">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="5" height="15" rx="1"/></svg>
+          Kanban Board
+        </button>
+        <button class="nav-item" data-view="projects" id="nav-projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+          Projects
+        </button>
+        <button class="nav-item" data-view="analytics" id="nav-analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Analytics
+        </button>
+        <button class="nav-item ai-magic" data-view="ai-assistant" id="nav-ai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/><path d="M19 2l1.5 3 3 1.5-3 1.5L19 11l-1.5-3-3-1.5 3-1.5z"/></svg>
+          AI Copilot
+        </button>
+      </nav>
+
+      <div class="sidebar-projects">
+        <div class="sidebar-section-title">
+          Projects
+          <button id="quick-add-project" class="icon-btn" aria-label="Add project">+</button>
+        </div>
+        <div id="sidebar-project-list" class="sidebar-project-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="ws-indicator">
+          <span id="ws-dot" class="ws-dot ws-dot--offline"></span>
+          <span id="ws-label">Connecting…</span>
+          <span id="online-count" class="online-count hidden"></span>
+        </div>
+        <div class="user-card">
+          <div class="user-avatar" id="sidebar-avatar">?</div>
+          <div class="user-info">
+            <span class="user-name" id="sidebar-username">Loading…</span>
+            <span class="user-email" id="sidebar-email"></span>
+          </div>
+          <button id="logout-btn" class="icon-btn logout-btn" aria-label="Logout" title="Logout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Overlay for mobile -->
+    <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>
+
+    <!-- Main content -->
+    <main class="main-content" id="main-content">
+      <header class="topbar">
+        <button id="menu-toggle" class="icon-btn menu-toggle" aria-label="Toggle menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="global-search" type="search" placeholder="Search tasks…" autocomplete="off" />
+        </div>
+        <div class="topbar-actions">
+          <button id="ai-suggest-btn" class="btn btn-ghost btn-sm ai-magic-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 2l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/></svg>
+            Smart Suggest
+          </button>
+          <button id="add-task-btn" class="btn btn-primary btn-sm" id="add-task-topbar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Task
+          </button>
+        </div>
+      </header>
+
+      <!-- Views -->
+      <div id="view-dashboard"  class="view"></div>
+      <div id="view-tasks"      class="view hidden"></div>
+      <div id="view-kanban"     class="view hidden"></div>
+      <div id="view-projects"   class="view hidden"></div>
+      <div id="view-analytics"  class="view hidden"></div>
+      <div id="view-ai-assistant" class="view hidden"></div>
+    </main>
+  </div>
+
+  <!-- ░░ MODALS ░░ -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div id="modal-box" class="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Modal</h2>
+        <button id="modal-close" class="icon-btn" aria-label="Close modal">&#x2715;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ░░ TOAST CONTAINER ░░ -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ░░ SCRIPTS ░░ -->
+  <script src="/js/api.js"></script>
+  <script src="/js/ws.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/tasks.js"></script>
+  <script src="/js/projects.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/ai.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

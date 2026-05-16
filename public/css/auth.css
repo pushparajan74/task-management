@@ -1,0 +1,32 @@
+/* AUTH.CSS — Login & Register Pages */
+
+.auth-page {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; background: var(--c-bg); overflow: hidden; position: relative;
+}
+.auth-bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.auth-orb { position: absolute; border-radius: 50%; filter: blur(80px); animation: orb-float 8s ease-in-out infinite; }
+.auth-orb--1 { width:600px;height:600px; background:radial-gradient(circle,rgba(99,102,241,.18) 0%,transparent 70%); top:-200px;left:-100px; }
+.auth-orb--2 { width:500px;height:500px; background:radial-gradient(circle,rgba(139,92,246,.15) 0%,transparent 70%); bottom:-150px;right:-100px;animation-delay:-3s; }
+.auth-orb--3 { width:300px;height:300px; background:radial-gradient(circle,rgba(6,182,212,.1) 0%,transparent 70%); top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:-6s; }
+@keyframes orb-float { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-30px) scale(1.05)} }
+
+.auth-container { position:relative;z-index:1;width:100%;max-width:420px;padding:var(--sp-4);display:flex;flex-direction:column;align-items:center;gap:var(--sp-5); }
+
+.auth-brand { display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-2); }
+.brand-icon { display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+.brand-name { font-family:var(--ff-head);font-size:var(--fs-xl);font-weight:700;color:var(--c-text);letter-spacing:-0.5px; }
+.brand-pro { background:linear-gradient(135deg,var(--c-primary),var(--c-secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+
+.auth-card {
+  width:100%; background:rgba(15,17,23,.88); backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px); border:1px solid var(--c-border);
+  border-radius:var(--r-xl); padding:var(--sp-8);
+  box-shadow:var(--shadow-lg),0 0 0 1px rgba(99,102,241,.05); animation:fadeIn .4s ease;
+}
+.auth-title { font-family:var(--ff-head);font-size:var(--fs-2xl);font-weight:700;color:var(--c-text);margin-bottom:var(--sp-1);letter-spacing:-0.5px; }
+.auth-subtitle { font-size:var(--fs-sm);color:var(--c-text-3);margin-bottom:var(--sp-6); }
+.auth-form { display:flex;flex-direction:column;gap:var(--sp-4); }
+.auth-switch { text-align:center;font-size:var(--fs-sm);color:var(--c-text-3);margin-top:var(--sp-5); }
+.auth-switch a { color:var(--c-primary-h);font-weight:500; }
+.auth-switch a:hover { text-decoration:underline; }
